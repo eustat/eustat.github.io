@@ -91,7 +91,7 @@
           "description": "",
           "keywords": "",
           "href": "/es/1-a-1/",
-          "status": "notapplicable"
+          "status": "complete"
         },
         {
           "id": "1-a-2",
@@ -243,7 +243,7 @@
           "description": "",
           "keywords": "",
           "href": "/es/2-a-2/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "2-b-1",
@@ -435,7 +435,7 @@
           "description": "",
           "keywords": "",
           "href": "/es/3-9-1/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "3-9-2",
@@ -475,7 +475,7 @@
           "description": "",
           "keywords": "",
           "href": "/es/3-b-2/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "3-b-3",
@@ -583,7 +583,7 @@
         },
         {
           "id": "4-6-1",
-          "title": "Proporción de la población en un grupo de edad determinado que ha alcanzado al menos un nivel fijo de competencia funcional en a) alfabetización y b) aritmética, desglosada por sexo",
+          "title": "Tasa de alfabetización de adultos/jóvenes",
           "description": "",
           "keywords": "",
           "href": "/es/4-6-1/",
@@ -1087,7 +1087,7 @@
         },
         {
           "id": "9-3-1",
-          "title": "Proporción del valor añadido total del sector industrial correspondiente a las pequeñas industrias",
+          "title": "Proporción del valor añadido total del sector industrial correspondiente a las pequeñas industrias, según a) la clasificación internacional y b) las clasificaciones nacionales",
           "description": "",
           "keywords": "",
           "href": "/es/9-3-1/",

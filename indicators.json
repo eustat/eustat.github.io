@@ -91,7 +91,7 @@
           "description": "",
           "keywords": "",
           "href": "/1-a-1/",
-          "status": "notapplicable"
+          "status": "complete"
         },
         {
           "id": "1-a-2",
@@ -243,7 +243,7 @@
           "description": "",
           "keywords": "",
           "href": "/2-a-2/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "2-b-1",
@@ -435,7 +435,7 @@
           "description": "",
           "keywords": "",
           "href": "/3-9-1/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "3-9-2",
@@ -475,7 +475,7 @@
           "description": "",
           "keywords": "",
           "href": "/3-b-2/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "3-b-3",
@@ -583,7 +583,7 @@
         },
         {
           "id": "4-6-1",
-          "title": "a) alfabetatzean eta b) aritmetikan gutxienez gaitasun funtzionaleko maila finkoa lortu duen adin-talde jakin bateko biztanleriaren proportzioa, sexuaren arabera banakatuta",
+          "title": "Helduen/gazteen alfabetatze-tasa",
           "description": "",
           "keywords": "",
           "href": "/4-6-1/",
@@ -1087,7 +1087,7 @@
         },
         {
           "id": "9-3-1",
-          "title": "Industria txikiei dagokien industri sektorearen balio erantsi osoaren proportzioa",
+          "title": "Industria txikiei dagokien industria-sektorearen balio erantsi osoaren proportzioa, a) nazioarteko sailkapena eta b) sailkapen nazionalak kontuan hartuta",
           "description": "",
           "keywords": "",
           "href": "/9-3-1/",
