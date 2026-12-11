@@ -2,7 +2,7 @@
 <html lang="en" class="no-js">
     <head>
         <meta charset="utf-8">
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js" integrity="sha384-bPV3mA2eo3edoq56VzcPBmG1N1QVUfjYMxVIJPPzyFJyFZ8GFfN7Npt06Zr23qts" crossorigin="anonymous"></script>
         <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?version=4.8.0&features=Promise%2CString.prototype.includes%2CCustomEvent%2CArray.prototype.includes%2CArray.prototype.find%2CObject.assign%2CObject.values%2CObject.entries%2CArray.from%2CSet%2CArray.prototype.findIndex%2Cfetch"></script>
 <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/javascript-canvas-to-blob/3.15.0/js/canvas-to-blob.min.js"></script>
 
@@ -43,6 +43,8 @@ var opensdg = {
   ignoredDisaggregations: null,
 
   language: 'en',
+
+  language_numbers: 'en',
 
   mapColors: {
     "default": [
@@ -138,7 +140,7 @@ var translations = {
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
         <link res="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" crossorigin="">
-        <link rel="stylesheet" href="/assets/css/style.css?v=20260911104110">
+        <link rel="stylesheet" href="/assets/css/style.css?v=20261211140830">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
           integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
           crossorigin=""/>
@@ -251,7 +253,7 @@ layout-page
                         style="display:inline-block;"><img class="sociales" alt="Youtube"
                             src="/assets/img/rrss/youtube.png"></a>
                     <a href="https://en.eustat.eus/web/comun/extractorclobRSS.ashx?id=/rss/novedades_c.xml"
-                        target="_blank" title="Rss novedades" style="display:inline-block;"><img
+                        title="Rss novedades" style="display:inline-block;"><img
                             class="sociales" alt="Rss novedades" src="/assets/img/rrss/rss2.png"></a>
                 </div>
             </div>
@@ -285,14 +287,19 @@ document.addEventListener('DOMContentLoaded', function () {
     buildCanvas();
 
     window.addEventListener('resize', function () {
-        cHeight = document.querySelector('.o-content').offsetHeight;
+        var content = document.querySelector('.o-content');
+        if (content) {
+            cHeight = content.offsetHeight;
+        }
     });
 
     window.addEventListener('scroll', function () {
         if (window.scrollY > 500) {
-            document.querySelector('.scrollup').style.display = 'block';
+            var btn = document.querySelector('.scrollup');
+            if (btn) { btn.style.display = 'block'; }
         } else {
-            document.querySelector('.scrollup').style.display = 'none';
+            var btn = document.querySelector('.scrollup');
+            if (btn) { btn.style.display = 'none'; }
         }
     });
 });
@@ -310,7 +317,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <ul class="navbar-nav" id="menu"><li class="nav-item ">
     <a class="nav-link" href="/en/">Home</a>
 </li><li class="nav-item ">
-    <a class="nav-link" href="/en/jarraipen-txostena">Monitoring report</a>
+    <a class="nav-link" href="/en/helburu-jarraipen-txostena">Progress statistics</a>
 </li><li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="dropdown-menu-desagregaciones" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     Disaggregated data
                 </a>
@@ -327,7 +334,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <ul class="dropdown-menu" aria-labelledby="dropdown-menu-masinfo"><li class=" ">
     <a class="dropdown-item" href="/en/agenda2030/">2030 Agenda</a>
 </li><li class=" ">
-    <a class="dropdown-item" href="/en/aurkezpena/">Available information about the indicators</a>
+    <a class="dropdown-item" href="/en/aurkezpena/">What's in this platform?</a>
 </li><li class=" ">
     <a class="dropdown-item" href="/en/plataforma/">About the web platform</a>
 </li></ul>
@@ -407,251 +414,519 @@ data-event-label="high"
         
 
 
-    <h2 id="1-progress-measurement">1. Progress measurement</h2>
+    <h2 id="1-progress-assessment">1. Progress assessment</h2>
 
-<p>Measuring and tracking progress with reliable information is key to understanding how the Basque Country is progressing toward achieving the SDGs.</p>
+<p>Measuring and tracking progress using reliable data is essential to understanding how the Basque Country is advancing towards the achievement of the SDGs.</p>
 
-<p>Closely measuring the progress of each indicator not only illustrates where progress is being made, or in which areas progress is lacking and efforts can be focused, but also allows for open and transparent communication on how the Basque Autonomous Community is doing in implementing the 2030 Agenda. The monitoring report can serve as a tool to better understand the success of policies and actions in achieving the various goals. It can also act as a clear signal so that effective, evidence-based policies can be adjusted or developed to help ensure the objectives are met.</p>
+<p>Closely monitoring the progress of each indicator reveals where progress is being made and where efforts should be focused. Furthermore, it enables open and transparent 
+reporting on the implementation of the 2030 Agenda and supports the design and adjustment of effective, evidence-based policies, thereby helping to achieve the Goals.</p>
 
-<h2 id="2-methodology">2. Methodology</h2>
+<p>Various organizations have developed methodologies to measure progress on SDG indicators. In order to ensure a transparent, clear, and comparable assessment, Eustat has developed a methodology based primarily 
+on the one used by <a href="https://ec.europa.eu/eurostat/documents/d/sdi/eu-dg-assessment-approach-2026-06-03">Eurostat to measure progress on the European Union’s SDG indicators</a>, incorporating elements from 
+<a href="https://ine.es/ods/medicion_ods_2025.pdf">INE’s methodology</a>, along with specific modifications to adapt the assessment to the reality of the Basque Autonomous Community.</p>
 
-<p>In order to provide a simple and transparent assessment, a methodology has been developed based on the <a href="https://unstats.un.org/sdgs/files/report/2023/Progress_Chart_Technical_Note_2023.pdf">2023 Progress Chart Technical Note</a> used by the United Nations Statistics Division.</p>
+<p>The assessment method considers whether an indicator has progressed towards or moved away from the global target set in the United Nations 2030 Agenda, as well as the speed of this movement. The method focuses on progress over time and not on the current status.</p>
 
-<p>When assessing SDG progress, the normative direction of a data series indicates the desirable outcome for its value. A higher value is desirable for data series with an increasing normative direction; the opposite is true for those with a decreasing normative direction. The desired direction for each indicator or series is taken from the <a href="https://unstats.un.org/sdgs/files/report/2024/Technical_Note_for_Progress_Assessment_2024.pdf">Technical Note on Progress Assessment 2024</a></p>
+<p>For some indicators, the 2030 Agenda established global quantitative targets to be achieved by 2030. In these cases, the target has been adopted to measure progress on the indicator within the Basque Autonomous Community.</p>
 
-<p>An indicator may contain multiple data series and/or breakdowns by different dimensions (such as age, sex, location, etc.). In these cases, only the data from the series and breakdowns that best represent the entire population of the Basque Autonomous Community are selected to assess progress.</p>
+<p>In other cases, the Agenda does not specify a numerical target, but it does indicate the normative direction —that is, the desirable trend for the indicator’s value. When the normative direction is “Increase”, it is desirable for the 
+indicator value to rise; when the normative direction is “Decrease”, it is desirable for the indicator value to decline. The normative direction for each indicator has been drawn from the <a href="https://unstats.un.org/sdgs/files/report/2026/Technical_Note_for_Progress_Assessment_2026.pdf">2026 Technical Note for Progress Assessment 
+by the United Nations Statistics Division</a>.</p>
 
-<p>The objective set globally by the United Nations is being applied at the level of the Basque Country.</p>
+<p>Disaggregations of indicators or sub-indicators (sex, age, territory, etc.) are not taken into account when measuring progress; only aggregate data are used.</p>
 
-<p>The assessment assigns a score to each indicator. A distinction is made between indicators that have numerical targets for 2030 and those that do not.</p>
+<h2 id="2-progress-categories">2. Progress categories</h2>
 
-<h3 id="21-indicators-with-target-values-for-2030">2.1 Indicators with target values ​​for 2030</h3>
+<style type="text/css">
+  .aurrerapen-kategoriak {
+    width: 850px;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #333;
+  }
 
-<p>For indicators with target values ​​for 2030 and at least two different data points (one for the baseline, usually 2015, and one for the latest year), a score is assigned by calculating growth rates. First, the actual compound annual growth rate (𝐶𝐴𝐺𝑅𝑎) is calculated between the reference year (b) and the latest year (t) for which data are available:</p>
+  .aurrerapen-kategoriak th {
+    background-color: #d9e2f3;
+    color: #000;
+    font-weight: bold;
+    text-align: left;
+    padding: 7px 10px;
+  }
+
+  .aurrerapen-kategoriak th:first-child {
+    text-align: center;
+    width: 15%;
+  }
+
+  .aurrerapen-kategoriak th:nth-child(2) {
+    width: 42.5%;
+  }
+
+  .aurrerapen-kategoriak th:nth-child(3) {
+    width: 42.5%;
+  }
+
+  .aurrerapen-kategoriak td {
+    padding: 5px 10px;
+    border-bottom: 1px solid #ddd;
+    vertical-align: middle;
+  }
+
+  .aurrerapen-kategoriak td:first-child {
+    text-align: center;
+  }
+
+  .aurrerapen-kategoriak img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+  }
+</style>
+
+<table class="aurrerapen-kategoriak">
+
+  <thead>
+    <tr>
+      <th>Symbol</th>
+      <th>With quantitative target</th>
+      <th>Without quantitative target</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    <tr>
+      <td>
+        <img src="/assets/img/progress/alcanzado.webp" alt="Significant progress" />
+      </td>
+      <td>
+        Target met or on track. The target has been reached, or —if progress continues as it has so far— it will be reached by 2030. 
+      </td>
+      <td>
+        Significant progress. Significant progress made in the desired direction.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <img src="/assets/img/progress/en_progreso.webp" alt="Moderate progress" />
+      </td>
+      <td>
+        Moderate progress towards the target. It is approaching the target, but some acceleration is needed in order to reach it by 2030.
+      </td>
+      <td>
+        Moderate progress. Moderate progress made in the desired direction.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <img src="/assets/img/progress/sin_progreso.webp" alt="Stagnation" />
+      </td>
+      <td>
+        [Category not applicable]
+      </td>
+      <td>
+        Stagnation. No progress nor deterioration.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <img src="/assets/img/progress/retroceso.webp" alt="Moderate deterioration" />
+      </td>
+      <td>
+        Insufficient progress towards the target. Progress made towards the target, but significant acceleration required to reach it by 2030.
+      </td>
+      <td>
+        Moderate deterioration. Moderately moving in the direction opposite to the desired one.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <img src="/assets/img/progress/retroceso_significativo.webp" alt="Significant deterioration" />
+      </td>
+      <td>
+        Movement away from target. Getting further away from the target.  
+      </td>
+      <td>
+        Significant deterioration. Significantly moving in the direction opposite to the desired one.
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <img src="/assets/img/progress/no_evaluable.webp" alt="Not evaluable" />
+      </td>
+      <td colspan="2">
+        Not evaluable. Progress cannot be reliably assessed because there is insufficient data, the desired direction is unclear, or for other reasons.<br />
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <img src="/assets/img/progress/sin_datos_disponibles.webp" alt="No data available" />
+      </td>
+      <td colspan="2">
+        No data available. There is currently no data for this indicator, but various sources are being analyzed in order to provide data soon.<br />
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p><br />
+<br /></p>
+
+<h2 id="3-assessment-of-progress-at-indicator-level">3. Assessment of progress at indicator level</h2>
+
+<p>The methods for assessing progress differ between indicators or sub-indicators that have a numerical target for 2030 and those that do not. Furthermore, for indicators composed of more than one sub-indicator, an additional calculation is performed in order to assess progress.</p>
+
+<h3 id="31-indicators-without-quantitative-targets">3.1 Indicators without quantitative targets</h3>
+
+<p>When there is no quantitative target, the assessment is based on whether the indicator is moving in the desired direction or in the opposite direction, and at what pace.</p>
+
+<p>For this purpose, the compound annual growth rate (CAGR) is used. Using the value for the base year (typically 2015) and the most recent available figure, the annual growth rate over that period is calculated (expressed as a percentage).</p>
 
 \[CAGR_{a} = \left( \frac{v_{t}}{v_{b}} \right)^{\frac{1}{t-b}} - 1\]
 
-<p>The 𝐶𝐴𝐺𝑅𝑎 from the previous step is then used to extrapolate the expected value (𝑣2030𝑒) for the series in 2030, assuming the current rate of progress is maintained:</p>
+<p>Where: 𝑏 = base year (typically 2015), 𝑡 = last year with available data (for example 2026), 𝑣𝑏 = value in base year 𝑏, 𝑣𝑡 = value in last year 𝑡</p>
 
-\[v_{2030}^{e} = v_{t} \times (1 + CAGR_{a})^{2030 - t}\]
+<p>Then, the calculated \(CAGRa\) is adjusted according to the desired direction of the indicator:</p>
 
-<p>Finally, a score is assigned to the series according to the following criteria:</p>
+<ul>
+  <li>If the desired direction is “Decrease”</li>
+</ul>
+
+\[CAGR_{z} = CAGR_{a} * (-1)\]
+
+<ul>
+  <li>If the desired direction is “Increase”</li>
+</ul>
+
+\[CAGR_{z} = CAGR_{a}\]
+
+<p>Finally, the adjusted compound annual growth rate is evaluated according to the following intervals:</p>
 
 <style type="text/css">
-.tg  {border-collapse:collapse;border-spacing:0;}
-.tg td{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
-  overflow:hidden;padding:10px 5px;word-break:normal;}
-.tg th{border-color:black;border-style:solid;border-width:1px;font-family:Arial, sans-serif;font-size:14px;
-  font-weight:normal;overflow:hidden;padding:10px 5px;word-break:normal;}
-.tg .tg-fymr{border-color:inherit;font-weight:bold;text-align:left;vertical-align:top}
-.tg .tg-0pky{border-color:inherit;text-align:left;vertical-align:top}
+  .tarteak {
+    width: 550px;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #333;
+  }
+
+  .tarteak th {
+    background-color: #d9e2f3;
+    color: #000;
+    font-weight: bold;
+    text-align: left;
+    padding: 7px 10px;
+    border: 1px solid #bfbfbf;
+  }
+
+  .tarteak td {
+    padding: 7px 10px;
+    border: 1px solid #bfbfbf;
+  }
+
+  .tarteak th:first-child,
+  .tarteak td:first-child {
+    text-align: center;
+    width: 35%;
+  }
+
+  .tarteak th:nth-child(2),
+  .tarteak td:nth-child(2) {
+    width: 65%;
+  }
 </style>
 
-<table class="tg">
-<thead>
-  <tr>
-    <th class="tg-fymr">Score</th>
-    <th class="tg-fymr">Condition</th>
-  </tr>
-</thead>
-<tbody>
-  <tr>
-    <td class="tg-0pky">3</td>
-    <td class="tg-0pky">$\frac{v_{2030}^{e} - v_{b}}{v_{2030} - v_{b}} \geq 0.95$</td>
-  </tr>
-  <tr>
-    <td class="tg-0pky">2</td>
-    <td class="tg-0pky">$0.10 \leq \frac{v_{2030}^{e} - v_{b}}{v_{2030} - v_{b}} &lt; 0.95$</td>
-  </tr>
-  <tr>
-    <td class="tg-0pky">1</td>
-    <td class="tg-0pky">$\frac{v_{2030}^{e} - v_{b}}{v_{2030} - v_{b}} &lt; 0.10$</td>
-  </tr>
-</tbody>
-</table>
-<p><br /><br /><br />
-Where:
-<br /><br /> 
-$𝑏$ is the base year (usually 2015)<br />
-$𝑡$ is the last year for which there is data (for example: 2022)<br />
-$𝑣_{b}$ is the base value in year b<br />
-$𝑣_{𝑡}$ is the value of the last year 𝑡<br />
-$𝑣_{2030}$ is the target value for 2030<br />
-$𝑣_{2030}^{e}$ is the expected value for 2030
-<br /><br /></p>
-<h3 id="22-indicators-without-numerical-target-values">2.2 Indicators without numerical target values</h3>
-
-<p>Indicators without target values ​​for 2030, and with at least two data points, are scored by calculating the compound annual growth rate. First, the actual compound annual growth rate (𝐶𝐴𝐺𝑅𝑎) is calculated between the baseline (b) and the last year (t) for which data are available:</p>
-
-\[CAGR_{a} = \left( \frac{v_{t}}{v_{b}} \right)^{\frac{1}{t - b}} - 1\]
-
-<p>The indicator is then scored according to the following criteria:</p>
-
-<p>If an increase is desirable:</p>
-
-<table class="tg">
-<thead>
-  <tr>
-    <th class="tg-fymr">Score</th>
-    <th class="tg-fymr">Condition</th>
-  </tr>
-</thead>
-<tbody>
-  <tr>
-    <td class="tg-0pky">3</td>
-    <td class="tg-0pky">$\text{CAGR}_{a} \geq 0.02$ </td>
-  </tr>
-  <tr>
-    <td class="tg-0pky">2</td>
-    <td class="tg-0pky">$0.005 \leq \text{CAGR}_{a} &lt; 0.02$</td>
-  </tr>
-  <tr>
-    <td class="tg-0pky">1</td>
-    <td class="tg-0pky">$\text{CAGR}_{a} &lt; 0.005$</td>
-  </tr>
-</tbody>
+<table class="tarteak">
+  <thead>
+    <tr>
+      <th>\(CAGR_{z}\)</th>
+      <th>Progress category</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>≥ % 1</td>
+      <td>Significant progress</td>
+    </tr>
+    <tr>
+      <td>&lt; % 1 and &gt; % 0.1</td>
+      <td>Moderate progress</td>
+    </tr>
+    <tr>
+      <td>≤ % 0.1 and ≥ % −0.1</td>
+      <td>Stagnation</td>
+    </tr>
+    <tr>
+      <td>&lt; % −0.1 and &gt; % −1</td>
+      <td>Moderate deterioration</td>
+    </tr>
+    <tr>
+      <td>≤ % −1</td>
+      <td>Significant deterioration</td>
+    </tr>
+  </tbody>
 </table>
 
-<p><br /><br /></p>
-<p>If a decrease is desirable:</p>
+<p><br />
+<br /></p>
 
-<table class="tg">
-<thead>
-  <tr>
-    <th class="tg-fymr">Score</th>
-    <th class="tg-fymr">Condition</th>
-  </tr>
-</thead>
-<tbody>
-  <tr>
-    <td class="tg-0pky">3</td>
-    <td class="tg-0pky">$\text{CAGR}_{a} \leq -0.02$ </td>
-  </tr>
-  <tr>
-    <td class="tg-0pky">2</td>
-    <td class="tg-0pky">$-0.02 &lt; \text{CAGR}_{a} \leq -0.005$ </td>
-  </tr>
-  <tr>
-    <td class="tg-0pky">1</td>
-    <td class="tg-0pky">$\text{CAGR}_{a} &gt; -0.005$</td>
-  </tr>
-</tbody>
-</table>
+<h3 id="32-indicators-with-quantitative-targets">3.2 Indicators with quantitative targets</h3>
 
-<p><br /><br />
-In some cases, the series values ​​are growth rates (e.g., Indicator 8.1.1: Annual growth rate of GDP per capita). Calculating the CAGR from growth rates would be meaningless, and expert judgment is used to assign scores.</p>
+<p>In cases where a quantitative target exists, the observed progress of the indicator is compared with the progress required to reach that target.</p>
 
-<h3 id="23-progress-categories">2.3 Progress Categories</h3>
-
-<p>The assigned progress categories are described below:</p>
-
-<table class="tg">
-<thead>
-  <tr>
-    <th class="tg-fymr">Score</th>
-    <th class="tg-fymr">Category</th>
-    <th class="tg-fymr">Symbol</th>
-  </tr>
-</thead>
-<tbody>
-  <tr>
-    <td class="tg-0pky">3</td>
-    <td class="tg-0pky">On track or target met</td>
-    <td class="tg-0pky"><img src="/assets/img/progress/alcanzado.png" alt="Alcanzado" width="150" /></td>
-  </tr>
-  <tr>
-    <td class="tg-0pky">2</td>
-    <td class="tg-0pky">Fair progress, but acceleration needed</td>
-    <td class="tg-0pky"><img src="/assets/img/progress/en_progreso.png" alt="En progreso" width="150" /></td>
-  </tr>
-  <tr>
-    <td class="tg-0pky">1</td>
-    <td class="tg-0pky">Stagnation or regression</td>
-    <td class="tg-0pky"><img src="/assets/img/progress/retroceso.png" alt="Retroceso" width="150" /></td>
-  </tr>
-  <tr>
-    <td class="tg-0pky"> - </td>
-    <td class="tg-0pky"> No assessment </td>
-    <td class="tg-0pky"><img src="/assets/img/progress/no_evaluado.png" alt="No evaluado" width="150" /></td>
-  </tr>
-</tbody>
-</table>
-
-<p><br /></p>
-<h4 id="231-on-track-or-target-met">2.3.1 On track or target met</h4>
-<p>The goal has been achieved or is on track to be achieved by 2030.</p>
-
-<h4 id="232-fair-progress-but-acceleration-needed">2.3.2 Fair progress, but acceleration needed</h4>
-<p>There has been progress on the indicator, but to reach the target by 2030 it is necessary to accelerate progress.</p>
-
-<h4 id="233-stagnation-or-regression">2.3.3 Stagnation or regression</h4>
-<p>There has been no progress or regression and it is unlikely that the target will be reached by 2030.</p>
-
-<h4 id="234-no-assessment">2.3.4 No assessment</h4>
-
-<p>In some cases it is not possible to measure progress reliably or objectively:</p>
+<p>Three steps are followed:</p>
 
 <ul>
-  <li>When the indicator available for the Basque Country is not aligned with the official United Nations indicator methodology. In these cases, a proxy or substitute measurement is used, but sometimes it does not measure the same thing.</li>
-  <li>When there is not enough time series to assess progress.</li>
-  <li>When a decontextualized assessment is not possible, given the complexity of the issue. For example, this is the case with indicator 2.c.1, Food Price Anomaly Indicator. This indicator aims to measure a country’s performance in maintaining stable market prices, but when prices rise sharply due to the international situation (for example, in 2023-2024), the country does not have much capacity to maintain prices.</li>
+  <li>
+    <p>Calculation of the compound annual growth rate (see formula in section 3.1)</p>
+  </li>
+  <li>
+    <p>Calculation of the growth rate required to achieve the target:</p>
+  </li>
 </ul>
 
-<h4 id="235-no-data-available">2.3.5 No data available</h4>
+\[CAGR_{r} = \left( \frac{x_{z}}{v_{b}} \right)^{\frac{1}{z-b}} - 1\]
 
-<p>There is currently no data for this indicator, but various sources are being studied to provide data in the near future.</p>
-
-<h4 id="236-not-applicable">2.3.6 Not applicable</h4>
-
-<p>Certain indicators cannot be applied to the Basque Country for various reasons:</p>
+<p>Where: 𝑏 = base year (typically 2015), 𝑧 = target year (typically 2030), 𝑣𝑏 = base value in year 𝑏, 𝑥 = target value in target year</p>
 
 <ul>
-  <li>Not applicable, due to its level of development: For example, indicator 10.6.1 Proportion of members and voting rights of developing countries in international organizations is not appropriate for the Basque Country, since it is not a developing country.</li>
-  <li>It refers to a standard or institutional structure that does not apply to the Basque Country: for example, indicator 12.4.1 Number of parties to international multilateral environmental agreements on hazardous waste and other chemicals that comply with their commitments and obligations to transmit information as required by each of these agreements, refers to an international agreement signed by the states, so it cannot be applied to the Basque Country.</li>
-  <li>They are global measurement indicators: for example, indicator 17.10.1 Weighted average world tariff.</li>
+  <li>Calculation of the ratio between the observed growth rate and the required growth rate:</li>
 </ul>
 
-<p><br /><br /></p>
+\[R = \frac{CAGR_{a}}{CAGR_{r}}\]
 
-<h3 id="24-considerations-and-exceptions">2.4 Considerations and exceptions</h3>
-<p>Due to the nature of the data, a number of considerations and exceptions have been defined:</p>
+<p>Next, the ratio is evaluated according to the following intervals:</p>
 
-<ol>
-  <li>When the value of the last year meets the target, the goal is considered to have been reached, regardless of the trend in recent years.</li>
-  <li>When the value of the last year is close (maximum difference of 1%) to 0% or 100%, this being the objective, it is considered that the target has been reached.</li>
-  <li>When there is no data in 2015, the first available year after or before 2015 that allows having at least 2 values ​​is used.</li>
-  <li>In the absence of a specified target date, 2030 is assumed to be the target period.</li>
-  <li>If the target year is in the past, it is evaluated using the methodology with a target up to the target year  (<em>y</em>).</li>
-  <li>A minimum of two years of data is required to calculate the progress measure.</li>
-  <li>Progress estimates oversimplify reality. Progress needs to be contextualized with other relevant information.</li>
-  <li>It takes time for data to reflect the impact of policies; the longer the time series, the better the methodology for measuring progress.</li>
-  <li>Binary indicators will be assigned one of these 2 categories:<br />
-a. “Target met” if “yes”. <br />
-b. “Stagnation or regression” if “no”.</li>
-  <li>Specific exceptions:</li>
-</ol>
-
-<table class="tg">
-<thead>
-  <tr>
-    <th class="tg-fymr">Indicator number</th>
-    <th class="tg-fymr">Indicator title</th>
-    <th class="tg-fymr">Target</th>
-  </tr>
-</thead>
-<tbody>
-  <tr>
-    <td class="tg-0pky">1.a.2</td>
-    <td class="tg-0pky">Proportion of total government spending on essential services (education, health and social protection)   </td>
-    <td class="tg-0pky">The EU average has been considered as a target for the indicator </td>
-  </tr>
-  <tr>
-    <td class="tg-0pky">5.4.1 </td>
-    <td class="tg-0pky">Proportion of time spent on unpaid domestic and care work, by sex, age and location </td>
-    <td class="tg-0pky">In order to calculate progress towards the goal of equitable sharing of parental roles and family responsibilities, the ratio of women's time to men's time is assessed, with a desired target of 1</td>
-  </tr>
-</tbody>
+<table class="tarteak">
+  <thead>
+    <tr>
+      <th>\(R\)</th>
+      <th>Progress category</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>≥ % 95</td>
+      <td>Target met or on track</td>
+    </tr>
+    <tr>
+      <td>&lt; % 95 and ≥ % 60</td>
+      <td>Moderate progress towards target</td>
+    </tr>
+    <tr>
+      <td>&lt; % 60 and ≥ % 0</td>
+      <td>Insufficient progress towards target</td>
+    </tr>
+    <tr>
+      <td>&lt; % 0</td>
+      <td>Movement away from target</td>
+    </tr>
+  </tbody>
 </table>
+<p><br />
+<br /></p>
+
+<h3 id="33-indicators-composed-of-several-sub-indicators">3.3 Indicators composed of several sub-indicators</h3>
+
+<p>In some cases, an indicator comprises several sub-indicators at the same level, with no single sub-indicator 
+being predominant. In such instances, the progress of the indicator is evaluated by taking the mean 
+of the progress of all its constituent sub-indicators. To calculate this mean, the following scoring 
+functions are used, which convert the progress values ​​of the sub-indicators (growth rate or ratio) into 
+scores ranging from −5 to +5:</p>
+
+<p>Sub-indicators without quantitative targets</p>
+<style type="text/css">
+  .puntuazioa {
+    width: 450px;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #333;
+  }
+
+  .puntuazioa th {
+    background-color: #d9e2f3;
+    color: #000;
+    font-weight: bold;
+    text-align: left;
+    padding: 7px 10px;
+    border: 1px solid #bfbfbf;
+  }
+
+  .puntuazioa td {
+    padding: 7px 10px;
+    border: 1px solid #bfbfbf;
+  }
+
+  .puntuazioa th:first-child,
+  .puntuazioa td:first-child {
+    text-align: center;
+    width: 50%;
+  }
+
+  .puntuazioa th:nth-child(2),
+  .puntuazioa td:nth-child(2) {
+    width: 50%;
+  }
+</style>
+
+<table class="puntuazioa">
+  <thead>
+    <tr>
+      <th>\(CAGR_{z}\)</th>
+      <th>Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>≥ % 2</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>&lt; % 2 and &gt; % −2 </td>
+      <td>\(CAGR_{z}\) * 2.5</td>
+    </tr>
+    <tr>
+      <td>≤ % −2</td>
+      <td>−5</td>
+    </tr>
+  </tbody>
+</table>
+<p><br />
+Sub-indicators with quantitative targets</p>
+<table class="puntuazioa">
+  <thead>
+    <tr>
+      <th>\(R\)</th>
+      <th>Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>≥ % 130</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <td>&lt; % 130 and ≥ % 60</td>
+      <td>0.0714 * (\(R\) - 60)</td>
+    </tr>
+    <tr>
+      <td>&lt; % 60 and &gt; % −60</td>
+      <td>0.0416 * (\(R\) + 60)</td>
+    </tr>
+    <tr>
+      <td>≤ % −60</td>
+      <td>−5</td>
+    </tr>
+  </tbody>
+</table>
+<p><br />
+Once the progress of all sub-indicators has been measured using a score between −5 and +5, their arithmetic mean is calculated, assigning equal weight to all sub-indicators.</p>
+
+<p>Finally, the progress category corresponding to the mean score is assigned, in accordance with the following intervals:</p>
+
+<table class="tarteak">
+  <thead>
+    <tr>
+      <th>Mean score</th>
+      <th>Progress category</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>&gt; 2.5</td>
+      <td>Significant progress</td>
+    </tr>
+    <tr>
+      <td>≤ 2.5 and &gt; 0.25</td>
+      <td>Moderate progress</td>
+    </tr>
+    <tr>
+      <td>≤ 0.25 and ≥ −0.25</td>
+      <td>Stagnation</td>
+    </tr>
+    <tr>
+      <td>&lt; −0.25 and ≥ -2.5</td>
+      <td>Moderate deterioration</td>
+    </tr>
+    <tr>
+      <td>&lt; −2.5</td>
+      <td>Significant deterioration</td>
+    </tr>
+  </tbody>
+</table>
+<p><br />
+<br /></p>
+
+<h3 id="34-considerations-and-exceptions">3.4 Considerations and exceptions</h3>
+
+<p>Owing to the nature of the data, a number of considerations and exceptions have been defined:</p>
+
+<ul>
+  <li>
+    <p>When the value of the last year meets the target, the target is considered to have been reached, regardless of the trend in recent years.</p>
+  </li>
+  <li>
+    <p>When the value of the last year is close (maximum difference of 0.1%) to 0% or 100%, this being the objective, it is considered that the target has been reached.</p>
+  </li>
+  <li>
+    <p>In some cases, indicators have natural maximum or minimum limits (for example, indicator 9.c.1, the proportion of the population covered by a mobile network, cannot exceed 100%). If the indicator value 
+in the base year is very close to this limit, it may be impossible to achieve the growth rate required for the “Significant progress” category. In such cases, a scaling factor is used to 
+adjust the growth rate thresholds for each category.</p>
+  </li>
+  <li>
+    <p>When data for 2015 are unavailable, the first available year—either following or preceding 2015—is used as the base year.</p>
+  </li>
+  <li>
+    <p>In the absence of a specified target date, 2030 is assumed to be the target period.</p>
+  </li>
+  <li>
+    <p>Binary indicators can only take two possible values (Yes/No) ​​(for example, 17.18.2: The legislation on statistics complies with the Fundamental Principles of Official Statistics).
+These indicators will be assigned one of the following progress categories: if the answer is “Yes,” “Target met or on track”; if the answer is “No,” “Movement away from target”.</p>
+  </li>
+  <li>
+    <p>For some indicators, reaching the target is desirable, but exceeding it can have negative consequences. For example, regarding the parity indices for indicator 4.5.1, the target is to achieve 
+the highest possible level of parity (index = 1); deviations above or below this target would be equally undesirable. In such cases, the assessment of progress takes into account deviations 
+from the ideal, in either direction. These include indicators 4.5.1, 5.4.1, 5.5.1, 5.a.1, 16.6.1, and 16.7.1.</p>
+  </li>
+  <li>
+    <p>Progress estimates inevitably simplify reality. Progress needs to be contextualized with other relevant information.</p>
+  </li>
+  <li>
+    <p>It takes time for data to reflect the impact of policies; the longer the time series, the better the methodology for measuring progress.</p>
+  </li>
+</ul>
+
+<h2 id="4-assessment-of-progress-at-target-and-goal-level">4. Assessment of progress at target and goal level</h2>
+
+<p>The following considerations are taken into account when assessing progress at the target level:</p>
+
+<ul>
+  <li>
+    <p>When all indicators for a target have “Data not available” status, that same status is assigned to the target.</p>
+  </li>
+  <li>
+    <p>When all indicators for a target have “Not applicable” status, that same status is assigned to the target.</p>
+  </li>
+  <li>
+    <p>If the latest available data for an indicator is from 2020 or earlier, that indicator is not taken into account when assessing progress at target level.</p>
+  </li>
+  <li>
+    <p>If less than 50% of the indicators for a target have had their progress assessed, it is considered that there is insufficient information to assess progress towards the target; therefore, it is assigned the category “Not evaluable.”</p>
+  </li>
+</ul>
+
+<p>Progress at target level is determined by the arithmetic mean of the progress of the indicators that comprise each target. The procedure followed for this is the same as that used to calculate progress for indicators that consist of 
+more than one sub-indicator (see section 3.3). A scoring function is applied to transform the progress value of each indicator into a score between −5 and +5; the mean of these scores is then calculated to get 
+the progress score for the target. The intervals used to assign a progress category are the same as those used for indicators composed of multiple sub-indicators.</p>
+
+<p>Likewise, to assess progress at goal level, the arithmetic mean of the targets’ progress score is calculated, using the same methodology applied to indicators with multiple sub-indicators and to the targets themselves (see section 3.3).</p>
 
 
 
@@ -770,16 +1045,16 @@ b. “Stagnation or regression” if “no”.</li>
 
 <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js" integrity="sha384-ficRBwtap/VLzILv81vIvgp30PoJYnlCm96tPpNYHXAf+h9SIThOZxxIzRUzbpAh" crossorigin="anonymous"></script>
+<script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js" integrity="sha384-jIAE3P7Re8BgMkT0XOtfQ6lzZgbDw/02WeRMJvXK3WMHBNynEx5xofqia1OHuGh0" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js" integrity="sha512-WFN04846sdKMIP5LKNphMaWzU7YpMyCU245etK3g/2ARYbPK9Ub18eG+ljU96qKRCWh+quCY7yefSmlkQw1ANQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js" integrity="sha256-Y26AMvaIfrZ1EQU49pf6H4QzVTrOI8m9wQYKkftBt4s=" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/patternomaly@1.3.2/dist/patternomaly.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/patternomaly@1.3.2/dist/patternomaly.js" integrity="sha384-kdgUFNEbslNOEAQ/zFH9wjDORAbvN0KUYOpfJIJYPdjtzLXkZsMJAXU9HPpi5B5c" crossorigin="anonymous"></script>
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/autotrack/2.4.1/autotrack.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.0.0-rc.3/dist/html2canvas.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.2/dist/FileSaver.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autotrack/2.4.1/autotrack.js" integrity="sha384-eEX5kO4tdQpY+eTjDbZNPlMm4QhsK+kosSZtkzp+uZk0L5g0lSzmWXWHzKDoOzA7" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.0.0-rc.3/dist/html2canvas.js" integrity="sha384-3qyhlVVDXXiWhzgKIoL/aw+uaXN5kyAFE0Jv2LGoV+nnQnum4ebt1QAtRbjnz9pL" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.2/dist/FileSaver.min.js" integrity="sha384-KQ8aykg/lc6595wSrMplFVs4kRS66x+EdkX7EQsJ2Pe6FX7l3tMqyD1Am0c2dKBG" crossorigin="anonymous"></script>
 
 
 
@@ -815,7 +1090,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>translations['search'] = translations['search'] || {};
     translations['search']['search'] = '';</script>
 
-<script src='/assets/js/sdg.js?v=20260911104110'></script>
+<script src='/assets/js/sdg.js?v=20261211140830'></script>
 
 
 <script>
@@ -835,7 +1110,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     
     
-    <script src="/assets/js/custom.js?v=20260911104110"></script><script>
+    <script src="/assets/js/custom.js?v=20261211140830"></script><script>
     new indicatorInit();
     new accessibilitySwitcher();
 </script>
@@ -843,3 +1118,4 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </body>
 </html>
+

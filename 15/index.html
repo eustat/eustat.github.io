@@ -2,7 +2,7 @@
 <html lang="eu" class="no-js">
     <head>
         <meta charset="utf-8">
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js" integrity="sha384-bPV3mA2eo3edoq56VzcPBmG1N1QVUfjYMxVIJPPzyFJyFZ8GFfN7Npt06Zr23qts" crossorigin="anonymous"></script>
         <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?version=4.8.0&features=Promise%2CString.prototype.includes%2CCustomEvent%2CArray.prototype.includes%2CArray.prototype.find%2CObject.assign%2CObject.values%2CObject.entries%2CArray.from%2CSet%2CArray.prototype.findIndex%2Cfetch"></script>
 <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/javascript-canvas-to-blob/3.15.0/js/canvas-to-blob.min.js"></script>
 
@@ -43,6 +43,8 @@ var opensdg = {
   ignoredDisaggregations: null,
 
   language: 'eu',
+
+  language_numbers: 'eu',
 
   mapColors: {
     "default": [
@@ -140,7 +142,7 @@ var translations = {
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
         <link res="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" crossorigin="">
-        <link rel="stylesheet" href="/assets/css/style.css?v=20260911104110">
+        <link rel="stylesheet" href="/assets/css/style.css?v=20261211140830">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
           integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
           crossorigin=""/>
@@ -253,7 +255,7 @@ layout-goal
                         style="display:inline-block;"><img class="sociales" alt="Youtube"
                             src="/assets/img/rrss/youtube.png"></a>
                     <a href="https://eu.eustat.eus/web/comun/extractorclobRSS.ashx?id=/rss/novedades_c.xml"
-                        target="_blank" title="Rss novedades" style="display:inline-block;"><img
+                        title="Rss novedades" style="display:inline-block;"><img
                             class="sociales" alt="Rss novedades" src="/assets/img/rrss/rss2.png"></a>
                 </div>
             </div>
@@ -287,14 +289,19 @@ document.addEventListener('DOMContentLoaded', function () {
     buildCanvas();
 
     window.addEventListener('resize', function () {
-        cHeight = document.querySelector('.o-content').offsetHeight;
+        var content = document.querySelector('.o-content');
+        if (content) {
+            cHeight = content.offsetHeight;
+        }
     });
 
     window.addEventListener('scroll', function () {
         if (window.scrollY > 500) {
-            document.querySelector('.scrollup').style.display = 'block';
+            var btn = document.querySelector('.scrollup');
+            if (btn) { btn.style.display = 'block'; }
         } else {
-            document.querySelector('.scrollup').style.display = 'none';
+            var btn = document.querySelector('.scrollup');
+            if (btn) { btn.style.display = 'none'; }
         }
     });
 });
@@ -312,7 +319,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <ul class="navbar-nav" id="menu"><li class="nav-item ">
     <a class="nav-link" href="/">Hasiera</a>
 </li><li class="nav-item ">
-    <a class="nav-link" href="/jarraipen-txostena">Jarraipen txostena</a>
+    <a class="nav-link" href="/helburu-jarraipen-txostena">Aurrerapen estatistikak</a>
 </li><li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="dropdown-menu-desagregaciones" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     Datu desagregatuak
                 </a>
@@ -329,7 +336,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <ul class="dropdown-menu" aria-labelledby="dropdown-menu-masinfo"><li class=" ">
     <a class="dropdown-item" href="/agenda2030/">2030 Agenda</a>
 </li><li class=" ">
-    <a class="dropdown-item" href="/aurkezpena/">Adierazleei buruzko informazio eskuragarria</a>
+    <a class="dropdown-item" href="/aurkezpena/">Zer dago plataforma honetan?</a>
 </li><li class=" ">
     <a class="dropdown-item" href="/plataforma/">Web plataformari buruz</a>
 </li></ul>
@@ -418,7 +425,10 @@ data-event-label="high"
         
     </ol>
 </nav>
-  
+</div>
+
+<div class="ods-navigation-wrapper">
+  <div class="container">
     
 <div class="ods-navigation d-flex justify-content-center">
     
@@ -493,8 +503,9 @@ data-event-label="high"
 </div>
 
 
-  
+  </div>
 </div>
+
 
 <div class="heading goal-banner goal-15">
     <div class="container">
@@ -530,15 +541,20 @@ data-event-label="high"
         <h2 class="goal-page-heading">Xedeak eta adierazleak</h2>
       </div>
       
+      
       <div class="col-lg-2 d-none d-lg-block progress-column-header">
-        <span aria-hidden="true"><b>Jarraipena</b></span>
+        <span aria-hidden="true"><b>Aurrerapena</b></span>
+        <a href="/metodologia/"
+           class="progress-info-link"
+           title="Garapen Jasangarrirako Helburuen aurrerapenaren neurketa"
+           aria-label="Garapen Jasangarrirako Helburuen aurrerapenaren neurketa">i</a>
       </div>
       
     </div>
     <hr class="goal-page-column-header-rule">
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="15.1">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Xedea</span> 15.1</span>
@@ -548,7 +564,25 @@ data-event-label="high"
             <span class="target-name">2020. urterako, lurreko ekosistemen eta ur gezaren barne‐ekosistemen eta horien zerbitzuen zaintza, berrezarpena eta erabilera jasangarria bermatzea, bereziki hauena: basoak, hezeguneak, mendiak eta gune lehorrak; hori guztia, bat etorriz nazioarteko hitzarmenen bidez ezarritako betebeharrekin</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+              
+              
+              
+              
+              <div class="progress-status">
+                <div class="progress-status-inline">
+                  <div class="progress-status-image">
+                    <img src="/assets/img/progress/retroceso.webp" alt="Neurrizko atzerakada / Aurrerapen eskasegia xedea lortzeko" title="Neurrizko atzerakada / Aurrerapen eskasegia xedea lortzeko" />
+                  </div>
+                </div>
+              </div>
+            
+          </div>
           
       </div>
         
@@ -577,17 +611,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Jarraipena</b></span>
+              <span class="visually-hidden"><b>Aurrerapena</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/alcanzado.png" alt="Xedea lortuta edo lortzeko bidean" />
+                    <img src="/assets/img/progress/sin_progreso.webp" alt="Geldialdia" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -622,17 +664,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Jarraipena</b></span>
+              <span class="visually-hidden"><b>Aurrerapena</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/no_evaluado.png" alt="Ez ebaluagarria" />
+                    <img src="/assets/img/progress/no_evaluable.webp" alt="Ez ebaluagarria" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -667,17 +717,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Jarraipena</b></span>
+              <span class="visually-hidden"><b>Aurrerapena</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/en_progreso.png" alt="Arrazoizko aurrerapena, baina bizkortu egin behar da" />
+                    <img src="/assets/img/progress/retroceso.webp" alt="Neurrizko atzerakada / Aurrerapen eskasegia xedea lortzeko" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -690,7 +748,7 @@ data-event-label="high"
         <hr class="goal-page-target-rule" />
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="15.2">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Xedea</span> 15.2</span>
@@ -700,7 +758,25 @@ data-event-label="high"
             <span class="target-name">2020. urterako, martxan jartzea baso‐mota guztien kudeaketa jasangarria, deforestazioa geldiaraztea, degradatutako basoak berreskuratzea eta baso-sartzea nahiz basoberritzea nabarmen areagotzea mundu‐mailan</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+              
+              
+              
+              
+              <div class="progress-status">
+                <div class="progress-status-inline">
+                  <div class="progress-status-image">
+                    <img src="/assets/img/progress/alcanzado.webp" alt="Aurrerapen nabarmena / Xedea lortuta edo lortzeko bidean" title="Aurrerapen nabarmena / Xedea lortuta edo lortzeko bidean" />
+                  </div>
+                </div>
+              </div>
+            
+          </div>
           
       </div>
         
@@ -729,17 +805,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Jarraipena</b></span>
+              <span class="visually-hidden"><b>Aurrerapena</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/alcanzado.png" alt="Xedea lortuta edo lortzeko bidean" />
+                    <img src="/assets/img/progress/alcanzado.webp" alt="Aurrerapen nabarmena" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -752,7 +836,7 @@ data-event-label="high"
         <hr class="goal-page-target-rule" />
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="15.3">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Xedea</span> 15.3</span>
@@ -762,7 +846,25 @@ data-event-label="high"
             <span class="target-name">2030. urterako, desertifikazioari aurka egitea, lur eta lurzoru degradatuak birgaitzea (desertifikazioek, lehorteek eta uholdeek kaltetutako lurrak barne) eta lurzoruaren degradazioan eragin neutroa izango duen mundu bat lortzen saiatzea</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+              
+              
+              
+              
+              <div class="progress-status">
+                <div class="progress-status-inline">
+                  <div class="progress-status-image">
+                    <img src="/assets/img/progress/alcanzado.webp" alt="Aurrerapen nabarmena / Xedea lortuta edo lortzeko bidean" title="Aurrerapen nabarmena / Xedea lortuta edo lortzeko bidean" />
+                  </div>
+                </div>
+              </div>
+            
+          </div>
           
       </div>
         
@@ -791,17 +893,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Jarraipena</b></span>
+              <span class="visually-hidden"><b>Aurrerapena</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/en_progreso.png" alt="Arrazoizko aurrerapena, baina bizkortu egin behar da" />
+                    <img src="/assets/img/progress/alcanzado.webp" alt="Aurrerapen nabarmena" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -814,7 +924,7 @@ data-event-label="high"
         <hr class="goal-page-target-rule" />
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="15.4">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Xedea</span> 15.4</span>
@@ -824,7 +934,25 @@ data-event-label="high"
             <span class="target-name">2030. urterako, ekosistema menditsuen kontserbazioa bermatzea, horien dibertsitate biologikoa barne, garapen jasangarrirako funtsezko onurak emateko duten ahalmena hobetze aldera</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+              
+              
+              
+              
+              <div class="progress-status">
+                <div class="progress-status-inline">
+                  <div class="progress-status-image">
+                    <img src="/assets/img/progress/sin_progreso.webp" alt="Geldialdia" title="Geldialdia" />
+                  </div>
+                </div>
+              </div>
+            
+          </div>
           
       </div>
         
@@ -853,17 +981,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Jarraipena</b></span>
+              <span class="visually-hidden"><b>Aurrerapena</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/no_evaluado.png" alt="Ez ebaluagarria" />
+                    <img src="/assets/img/progress/no_evaluable.webp" alt="Ez ebaluagarria" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -898,17 +1034,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Jarraipena</b></span>
+              <span class="visually-hidden"><b>Aurrerapena</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/alcanzado.png" alt="Xedea lortuta edo lortzeko bidean" />
+                    <img src="/assets/img/progress/sin_progreso.webp" alt="Geldialdia" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -921,7 +1065,7 @@ data-event-label="high"
         <hr class="goal-page-target-rule" />
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="15.5">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Xedea</span> 15.5</span>
@@ -931,7 +1075,25 @@ data-event-label="high"
             <span class="target-name">Neurri premiazko eta esanguratsuak hartzea, habitat naturalen degradazioa murrizteko, biodibertsitatearen galera geldiarazteko eta, 2020. urterako, mehatxatutako espezieak babesteko eta desagertu daitezela saihesteko</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+              
+              
+              
+              
+              <div class="progress-status">
+                <div class="progress-status-inline">
+                  <div class="progress-status-image">
+                    <img src="/assets/img/progress/sin_datos_disponibles.webp" alt="Ez dago daturik eskuragarri" title="Ez dago daturik eskuragarri" />
+                  </div>
+                </div>
+              </div>
+            
+          </div>
           
       </div>
         
@@ -973,17 +1135,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Jarraipena</b></span>
+              <span class="visually-hidden"><b>Aurrerapena</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/notstarted.png" alt="Ez dago daturik eskuragarri" />
+                    <img src="/assets/img/progress/sin_datos_disponibles.webp" alt="Ez dago daturik eskuragarri" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -996,7 +1166,7 @@ data-event-label="high"
         <hr class="goal-page-target-rule" />
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="15.6">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Xedea</span> 15.6</span>
@@ -1006,7 +1176,25 @@ data-event-label="high"
             <span class="target-name">Parte-hartze zuzena eta bidezkoa sustatzea baliabide genetikoak erabiltzearen ondoriozko irabazietan, eta baliabide horietarako sarbide egokia sustatzea, nazioartean hitzartutakoaren arabera</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+              
+              
+              
+              
+              <div class="progress-status">
+                <div class="progress-status-inline">
+                  <div class="progress-status-image">
+                    <img src="/assets/img/progress/sin_datos_disponibles.webp" alt="Ez dago daturik eskuragarri" title="Ez dago daturik eskuragarri" />
+                  </div>
+                </div>
+              </div>
+            
+          </div>
           
       </div>
         
@@ -1048,17 +1236,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Jarraipena</b></span>
+              <span class="visually-hidden"><b>Aurrerapena</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/notstarted.png" alt="Ez dago daturik eskuragarri" />
+                    <img src="/assets/img/progress/sin_datos_disponibles.webp" alt="Ez dago daturik eskuragarri" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -1071,7 +1267,7 @@ data-event-label="high"
         <hr class="goal-page-target-rule" />
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="15.7">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Xedea</span> 15.7</span>
@@ -1081,7 +1277,25 @@ data-event-label="high"
             <span class="target-name">Premiazko neurriak hartzea ezkutuko ehizari eta flora‐ eta fauna‐espezie babestuen trafikoari amaiera emateko, eta flora‐ eta fauna‐produktu basatien legez kanpoko eskari nahiz eskaintzari aurre egiteko</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+              
+              
+              
+              
+              <div class="progress-status">
+                <div class="progress-status-inline">
+                  <div class="progress-status-image">
+                    <img src="/assets/img/progress/sin_datos_disponibles.webp" alt="Ez dago daturik eskuragarri" title="Ez dago daturik eskuragarri" />
+                  </div>
+                </div>
+              </div>
+            
+          </div>
           
       </div>
         
@@ -1123,17 +1337,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Jarraipena</b></span>
+              <span class="visually-hidden"><b>Aurrerapena</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/notstarted.png" alt="Ez dago daturik eskuragarri" />
+                    <img src="/assets/img/progress/sin_datos_disponibles.webp" alt="Ez dago daturik eskuragarri" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -1146,7 +1368,7 @@ data-event-label="high"
         <hr class="goal-page-target-rule" />
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="15.8">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Xedea</span> 15.8</span>
@@ -1156,7 +1378,25 @@ data-event-label="high"
             <span class="target-name">2020. urterako, espezie exotiko inbaditzaileak sar daitezela prebenitzeko eta horiek lurreko nahiz uretako ekosistemetan dituzten eraginak nabarmen murrizteko neurriak hartzea, eta lehentasunezko espezieak kontrolatzea edo desagerraraztea</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+              
+              
+              
+              
+              <div class="progress-status">
+                <div class="progress-status-inline">
+                  <div class="progress-status-image">
+                    <img src="/assets/img/progress/alcanzado.webp" alt="Aurrerapen nabarmena / Xedea lortuta edo lortzeko bidean" title="Aurrerapen nabarmena / Xedea lortuta edo lortzeko bidean" />
+                  </div>
+                </div>
+              </div>
+            
+          </div>
           
       </div>
         
@@ -1185,17 +1425,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Jarraipena</b></span>
+              <span class="visually-hidden"><b>Aurrerapena</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/alcanzado.png" alt="Xedea lortuta edo lortzeko bidean" />
+                    <img src="/assets/img/progress/alcanzado.webp" alt="Xedea lortuta edo lortzeko bidean" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -1208,7 +1456,7 @@ data-event-label="high"
         <hr class="goal-page-target-rule" />
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="15.9">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Xedea</span> 15.9</span>
@@ -1218,7 +1466,25 @@ data-event-label="high"
             <span class="target-name">2020. urterako, ekosistemen eta biodibertsitatearen balioak sartzea plangintzan, garapen‐prozesuetan, pobrezia murrizteko estrategietan eta kontabilitate nazionaletan eta tokikoetan</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+              
+              
+              
+              
+              <div class="progress-status">
+                <div class="progress-status-inline">
+                  <div class="progress-status-image">
+                    <img src="/assets/img/progress/sin_datos_disponibles.webp" alt="Ez dago daturik eskuragarri" title="Ez dago daturik eskuragarri" />
+                  </div>
+                </div>
+              </div>
+            
+          </div>
           
       </div>
         
@@ -1260,17 +1526,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Jarraipena</b></span>
+              <span class="visually-hidden"><b>Aurrerapena</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/notstarted.png" alt="Ez dago daturik eskuragarri" />
+                    <img src="/assets/img/progress/sin_datos_disponibles.webp" alt="Ez dago daturik eskuragarri" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -1283,7 +1557,7 @@ data-event-label="high"
         <hr class="goal-page-target-rule" />
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="15.a">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Xedea</span> 15.a</span>
@@ -1293,7 +1567,25 @@ data-event-label="high"
             <span class="target-name">Iturri guztietatik datozen finantza‐baliabideak mobilizatzea eta nabarmen areagotzea, biodibertsitatea eta ekosistemak zaintzeko eta jasangarritasunez erabiltzeko</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+              
+              
+              
+              
+              <div class="progress-status">
+                <div class="progress-status-inline">
+                  <div class="progress-status-image">
+                    <img src="/assets/img/progress/retroceso_significativo.webp" alt="Atzerakada nabarmena / Atzerakada xedearekiko" title="Atzerakada nabarmena / Atzerakada xedearekiko" />
+                  </div>
+                </div>
+              </div>
+            
+          </div>
           
       </div>
         
@@ -1318,34 +1610,29 @@ data-event-label="high"
 
 
 
-    <ul class="tags list-unstyled list-inline" aria-label="Etiketak"><li class="list-inline-item">
-        <span class="visually-hidden">adierazlearen egoera</span>
-        
-
-
-
-<span class="status notstarted">
-    <span class="status-inner">Ez dago daturik eskuragarri</span>
-</span>
-
-
-        </li></ul>
-
 
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Jarraipena</b></span>
+              <span class="visually-hidden"><b>Aurrerapena</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/notstarted.png" alt="Ez dago daturik eskuragarri" />
+                    <img src="/assets/img/progress/retroceso_significativo.webp" alt="Atzerakada nabarmena" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -1358,7 +1645,7 @@ data-event-label="high"
         <hr class="goal-page-target-rule" />
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="15.b">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Xedea</span> 15.b</span>
@@ -1368,7 +1655,25 @@ data-event-label="high"
             <span class="target-name">Iturri guztietako eta maila guztietako baliabide esanguratsuak mobilizatzea, baso‐kudeaketa jasangarria finantzatzeko eta garapen‐ bidean dauden herrialdeei pizgarri egokiak emateko, kudeaketa hori susta dezaten; bereziki, kontserbazioari eta basoberritzeari dagokienez</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+              
+              
+              
+              
+              <div class="progress-status">
+                <div class="progress-status-inline">
+                  <div class="progress-status-image">
+                    <img src="/assets/img/progress/retroceso_significativo.webp" alt="Atzerakada nabarmena / Atzerakada xedearekiko" title="Atzerakada nabarmena / Atzerakada xedearekiko" />
+                  </div>
+                </div>
+              </div>
+            
+          </div>
           
       </div>
         
@@ -1393,34 +1698,29 @@ data-event-label="high"
 
 
 
-    <ul class="tags list-unstyled list-inline" aria-label="Etiketak"><li class="list-inline-item">
-        <span class="visually-hidden">adierazlearen egoera</span>
-        
-
-
-
-<span class="status notstarted">
-    <span class="status-inner">Ez dago daturik eskuragarri</span>
-</span>
-
-
-        </li></ul>
-
 
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Jarraipena</b></span>
+              <span class="visually-hidden"><b>Aurrerapena</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/notstarted.png" alt="Ez dago daturik eskuragarri" />
+                    <img src="/assets/img/progress/retroceso_significativo.webp" alt="Atzerakada nabarmena" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -1433,7 +1733,7 @@ data-event-label="high"
         <hr class="goal-page-target-rule" />
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="15.c">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Xedea</span> 15.c</span>
@@ -1443,7 +1743,25 @@ data-event-label="high"
             <span class="target-name">Ezkutuko ehizaren eta babestutako espezieen trafikoaren aurkako borrokari mundu‐mailan ematen zaion babesa areagotzea, tokiko komunitateen ahalmena areagotuz, iraupen‐aukera jasangarriak lor ditzaten</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+              
+              
+              
+              
+              <div class="progress-status">
+                <div class="progress-status-inline">
+                  <div class="progress-status-image">
+                    <img src="/assets/img/progress/sin_datos_disponibles.webp" alt="Ez dago daturik eskuragarri" title="Ez dago daturik eskuragarri" />
+                  </div>
+                </div>
+              </div>
+            
+          </div>
           
       </div>
         
@@ -1485,17 +1803,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Jarraipena</b></span>
+              <span class="visually-hidden"><b>Aurrerapena</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/notstarted.png" alt="Ez dago daturik eskuragarri" />
+                    <img src="/assets/img/progress/sin_datos_disponibles.webp" alt="Ez dago daturik eskuragarri" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -1511,6 +1837,64 @@ data-event-label="high"
   <a href="#top">Gora itzuli</a>
 </div>
 
+<script>
+(function () {
+  // Colapso de indicadores por meta: solo las filas div.goal-target (no el h3 interior)
+  var rows = [].filter.call(document.querySelectorAll('.goal-target'), function (r) {
+    return r.tagName === 'DIV';
+  });
+  rows.forEach(function (r) {
+    var nameCol = r.querySelector('.goal-page-target-name');
+    var tn = r.querySelector('.target-name');
+    var c = document.createElement('span');
+    c.className = 'target-chevron';
+    c.setAttribute('aria-hidden', 'true');
+    if (nameCol) nameCol.insertBefore(c, nameCol.firstChild);
+    r.setAttribute('role', 'button');
+    r.setAttribute('tabindex', '0');
+
+    function toggle(col) {
+      r._col = col;
+      c.textContent = col ? '\u25bc' : '\u25b2';
+      var lbl = tn ? tn.textContent.trim().slice(0, 60) : '';
+      r.setAttribute('aria-expanded', col ? 'false' : 'true');
+      r.setAttribute('title', (col ? (opensdg.language === 'eu' ? 'Zabaldu: ' : opensdg.language === 'en' ? 'Expand: ' : 'Expandir: ') : (opensdg.language === 'eu' ? 'Tolestu: ' : opensdg.language === 'en' ? 'Collapse: ' : 'Colapsar: ')) + lbl);
+      var el = r.nextSibling;
+      while (el) {
+        if (el.nodeType === 1 && el.classList.contains('goal-target') && el.tagName === 'DIV') break;
+        if (el.nodeType === 1 && el.tagName !== 'HR') el.style.display = col ? 'none' : '';
+        el = el.nextSibling;
+      }
+    }
+
+    r.addEventListener('click', function () { toggle(!r._col); r.blur(); });
+    r.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(!r._col); }
+    });
+    r._toggle = toggle;
+    toggle(true); // colapsado al cargar
+  });
+
+  // Si la URL trae un ancla de meta (p.ej. #1.5), solo abrimos ese acordeón.
+  // El scroll hasta el ancla lo hace el navegador de forma nativa (la fila de
+  // la meta no se mueve al expandir, solo aparece contenido debajo), con el
+  // hueco del sticky resuelto vía scroll-margin-top en CSS. El id de la fila
+  // es el número de meta con punto, así que usamos getElementById (no
+  // querySelector('#1.5'), donde el punto se interpretaría como clase).
+  function openTargetFromHash() {
+    var raw = window.location.hash;
+    if (!raw) return;
+    var id = decodeURIComponent(raw.slice(1));
+    if (!id) return;
+    var row = document.getElementById(id);
+    if (!row || !row.classList.contains('goal-target') || typeof row._toggle !== 'function') return;
+    row._toggle(false); // expandir
+  }
+
+  openTargetFromHash();
+  window.addEventListener('hashchange', openTargetFromHash);
+})();
+</script>
 
 <footer role="contentinfo">
     <div class="container">
@@ -1624,16 +2008,16 @@ data-event-label="high"
 
 <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js" integrity="sha384-ficRBwtap/VLzILv81vIvgp30PoJYnlCm96tPpNYHXAf+h9SIThOZxxIzRUzbpAh" crossorigin="anonymous"></script>
+<script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js" integrity="sha384-jIAE3P7Re8BgMkT0XOtfQ6lzZgbDw/02WeRMJvXK3WMHBNynEx5xofqia1OHuGh0" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js" integrity="sha512-WFN04846sdKMIP5LKNphMaWzU7YpMyCU245etK3g/2ARYbPK9Ub18eG+ljU96qKRCWh+quCY7yefSmlkQw1ANQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js" integrity="sha256-Y26AMvaIfrZ1EQU49pf6H4QzVTrOI8m9wQYKkftBt4s=" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/patternomaly@1.3.2/dist/patternomaly.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/patternomaly@1.3.2/dist/patternomaly.js" integrity="sha384-kdgUFNEbslNOEAQ/zFH9wjDORAbvN0KUYOpfJIJYPdjtzLXkZsMJAXU9HPpi5B5c" crossorigin="anonymous"></script>
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/autotrack/2.4.1/autotrack.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.0.0-rc.3/dist/html2canvas.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.2/dist/FileSaver.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autotrack/2.4.1/autotrack.js" integrity="sha384-eEX5kO4tdQpY+eTjDbZNPlMm4QhsK+kosSZtkzp+uZk0L5g0lSzmWXWHzKDoOzA7" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.0.0-rc.3/dist/html2canvas.js" integrity="sha384-3qyhlVVDXXiWhzgKIoL/aw+uaXN5kyAFE0Jv2LGoV+nnQnum4ebt1QAtRbjnz9pL" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.2/dist/FileSaver.min.js" integrity="sha384-KQ8aykg/lc6595wSrMplFVs4kRS66x+EdkX7EQsJ2Pe6FX7l3tMqyD1Am0c2dKBG" crossorigin="anonymous"></script>
 
 
 
@@ -1669,7 +2053,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>translations['search'] = translations['search'] || {};
     translations['search']['search'] = 'Bilatu';</script>
 
-<script src='/assets/js/sdg.js?v=20260911104110'></script>
+<script src='/assets/js/sdg.js?v=20261211140830'></script>
 
 
 <script>
@@ -1689,7 +2073,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     
     
-    <script src="/assets/js/custom.js?v=20260911104110"></script><script>
+    <script src="/assets/js/custom.js?v=20261211140830"></script><script>
     new indicatorInit();
     new accessibilitySwitcher();
 </script>
@@ -1697,3 +2081,4 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </body>
 </html>
+

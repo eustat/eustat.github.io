@@ -583,7 +583,7 @@
         },
         {
           "id": "4-6-1",
-          "title": "Helduen/gazteen alfabetatze-tasa",
+          "title": "a) alfabetatzean eta b) aritmetikan gutxienez gaitasun funtzionaleko maila finkoa lortu duen adin-talde jakin bateko biztanleriaren proportzioa, sexuaren arabera banakatuta",
           "description": "",
           "keywords": "",
           "href": "/4-6-1/",
@@ -591,11 +591,11 @@
         },
         {
           "id": "4-7-1",
-          "title": "Zein mailatan sartzen dira i) munduko herritartasunerako hezkuntza eta ii) garapen iraunkorrerako hezkuntza a) hezkuntza-politika nazionaletan, b) ikasketa-planetan, c) irakasleen prestakuntzan eta d) ikasleen ebaluazioan",
+          "title": "i) Munduko hiritartasunerako hezkuntza eta ii) garapen jasangarrirako hezkuntza zenbateraino barneratzen diren a) hezkuntza-politika nazionaletan, b) ikasketa-planetan, c) irakasleen prestakuntzan eta d) ikasleen ebaluazioan",
           "description": "",
           "keywords": "",
           "href": "/4-7-1/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "4-a-1",
@@ -611,7 +611,7 @@
           "description": "",
           "keywords": "",
           "href": "/4-b-1/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "4-c-1",
@@ -883,7 +883,7 @@
           "description": "",
           "keywords": "",
           "href": "/7-a-1/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "7-b-1",
@@ -1011,7 +1011,7 @@
           "description": "",
           "keywords": "",
           "href": "/8-9-2/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "8-10-1",
@@ -1035,7 +1035,7 @@
           "description": "",
           "keywords": "",
           "href": "/8-a-1/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "8-b-1",
@@ -1087,7 +1087,7 @@
         },
         {
           "id": "9-3-1",
-          "title": "Industria txikiei dagokien industria-sektorearen balio erantsi osoaren proportzioa, a) nazioarteko sailkapena eta b) sailkapen nazionalak kontuan hartuta",
+          "title": "Industria txikiei dagokien industria-sektorearen balio erantsi osoaren proportzioa a) nazioarteko sailkapena eta b) sailkapen nazionalak kontuan hartuta",
           "description": "",
           "keywords": "",
           "href": "/9-3-1/",
@@ -1139,7 +1139,7 @@
           "description": "",
           "keywords": "",
           "href": "/9-a-1/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "9-b-1",
@@ -1267,7 +1267,7 @@
           "description": "",
           "keywords": "",
           "href": "/10-b-1/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "10-c-1",
@@ -1495,11 +1495,11 @@
         },
         {
           "id": "12-8-1",
-          "title": "i) munduko herritartasunerako hezkuntza eta ii) garapen iraunkorrerako hezkuntza a) hezkuntza-politika nazionaletan, b) ikasketa-planetan, c) irakasleen prestakuntzan eta d) ikasleen ebaluazioan txertatzen diren gradua",
+          "title": "i) Munduko hiritartasunerako hezkuntza eta ii) garapen jasangarrirako hezkuntza zenbateraino barneratzen diren a) hezkuntza-politika nazionaletan, b) ikasketa-planetan, c) irakasleen prestakuntzan eta d) ikasleen ebaluazioan",
           "description": "",
           "keywords": "",
           "href": "/12-8-1/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "12-a-1",
@@ -1575,11 +1575,11 @@
         },
         {
           "id": "13-3-1",
-          "title": "i) munduko herritartasunerako hezkuntza eta ii) garapen iraunkorrerako hezkuntza a) hezkuntza-politika nazionaletan, b) ikasketa-planetan, c) irakasleen prestakuntzan eta d) ikasleen ebaluazioan txertatzen diren gradua",
+          "title": "i) Munduko hiritartasunerako hezkuntza eta ii) garapen jasangarrirako hezkuntza zenbateraino barneratzen diren a) hezkuntza-politika nazionaletan, b) ikasketa-planetan, c) irakasleen prestakuntzan eta d) ikasleen ebaluazioan",
           "description": "",
           "keywords": "",
           "href": "/13-3-1/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "13-a-1",
@@ -1619,7 +1619,7 @@
           "description": "",
           "keywords": "",
           "href": "/14-2-1/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "14-3-1",
@@ -1795,7 +1795,7 @@
           "description": "",
           "keywords": "",
           "href": "/15-a-1/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "15-b-1",
@@ -1803,7 +1803,7 @@
           "description": "",
           "keywords": "",
           "href": "/15-b-1/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "15-c-1",
@@ -2003,7 +2003,7 @@
           "description": "",
           "keywords": "",
           "href": "/16-10-2/",
-          "status": "notstarted"
+          "status": "complete"
         },
         {
           "id": "16-a-1",
@@ -2127,7 +2127,7 @@
         },
         {
           "id": "17-11-1",
-          "title": "Garapen bidean dauden herrialdeen eta munduko esportazioetan gutxien aurreratuta dauden herrialdeen parte-hartzea",
+          "title": "Garapen bidean dauden herrialdeen eta gutxien aurreratuta dauden herrialdeen parte-hartzea munduko esportazioetan",
           "description": "",
           "keywords": "",
           "href": "/17-11-1/",

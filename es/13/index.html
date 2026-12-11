@@ -2,7 +2,7 @@
 <html lang="es" class="no-js">
     <head>
         <meta charset="utf-8">
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js" integrity="sha384-bPV3mA2eo3edoq56VzcPBmG1N1QVUfjYMxVIJPPzyFJyFZ8GFfN7Npt06Zr23qts" crossorigin="anonymous"></script>
         <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?version=4.8.0&features=Promise%2CString.prototype.includes%2CCustomEvent%2CArray.prototype.includes%2CArray.prototype.find%2CObject.assign%2CObject.values%2CObject.entries%2CArray.from%2CSet%2CArray.prototype.findIndex%2Cfetch"></script>
 <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/javascript-canvas-to-blob/3.15.0/js/canvas-to-blob.min.js"></script>
 
@@ -43,6 +43,8 @@ var opensdg = {
   ignoredDisaggregations: null,
 
   language: 'es',
+
+  language_numbers: 'es',
 
   mapColors: {
     "default": [
@@ -140,7 +142,7 @@ var translations = {
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
         <link res="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" crossorigin="">
-        <link rel="stylesheet" href="/assets/css/style.css?v=20260911104110">
+        <link rel="stylesheet" href="/assets/css/style.css?v=20261211140830">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
           integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
           crossorigin=""/>
@@ -253,7 +255,7 @@ layout-goal
                         style="display:inline-block;"><img class="sociales" alt="Youtube"
                             src="/assets/img/rrss/youtube.png"></a>
                     <a href="https://es.eustat.eus/web/comun/extractorclobRSS.ashx?id=/rss/novedades_c.xml"
-                        target="_blank" title="Rss novedades" style="display:inline-block;"><img
+                        title="Rss novedades" style="display:inline-block;"><img
                             class="sociales" alt="Rss novedades" src="/assets/img/rrss/rss2.png"></a>
                 </div>
             </div>
@@ -287,14 +289,19 @@ document.addEventListener('DOMContentLoaded', function () {
     buildCanvas();
 
     window.addEventListener('resize', function () {
-        cHeight = document.querySelector('.o-content').offsetHeight;
+        var content = document.querySelector('.o-content');
+        if (content) {
+            cHeight = content.offsetHeight;
+        }
     });
 
     window.addEventListener('scroll', function () {
         if (window.scrollY > 500) {
-            document.querySelector('.scrollup').style.display = 'block';
+            var btn = document.querySelector('.scrollup');
+            if (btn) { btn.style.display = 'block'; }
         } else {
-            document.querySelector('.scrollup').style.display = 'none';
+            var btn = document.querySelector('.scrollup');
+            if (btn) { btn.style.display = 'none'; }
         }
     });
 });
@@ -312,7 +319,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <ul class="navbar-nav" id="menu"><li class="nav-item ">
     <a class="nav-link" href="/es/">Inicio</a>
 </li><li class="nav-item ">
-    <a class="nav-link" href="/es/jarraipen-txostena">Informe de seguimiento</a>
+    <a class="nav-link" href="/es/helburu-jarraipen-txostena">Estadísticas de progreso</a>
 </li><li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="dropdown-menu-desagregaciones" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     Datos desagregados
                 </a>
@@ -329,7 +336,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <ul class="dropdown-menu" aria-labelledby="dropdown-menu-masinfo"><li class=" ">
     <a class="dropdown-item" href="/es/agenda2030/">Agenda 2030</a>
 </li><li class=" ">
-    <a class="dropdown-item" href="/es/aurkezpena/">Información disponible sobre los indicadores</a>
+    <a class="dropdown-item" href="/es/aurkezpena/">¿Qué hay en esta plataforma?</a>
 </li><li class=" ">
     <a class="dropdown-item" href="/es/plataforma/">Acerca de la plataforma web</a>
 </li></ul>
@@ -418,7 +425,10 @@ data-event-label="high"
         
     </ol>
 </nav>
-  
+</div>
+
+<div class="ods-navigation-wrapper">
+  <div class="container">
     
 <div class="ods-navigation d-flex justify-content-center">
     
@@ -493,8 +503,9 @@ data-event-label="high"
 </div>
 
 
-  
+  </div>
 </div>
+
 
 <div class="heading goal-banner goal-13">
     <div class="container">
@@ -530,15 +541,20 @@ data-event-label="high"
         <h2 class="goal-page-heading">Metas e indicadores</h2>
       </div>
       
+      
       <div class="col-lg-2 d-none d-lg-block progress-column-header">
-        <span aria-hidden="true"><b>Seguimiento</b></span>
+        <span aria-hidden="true"><b>Progreso</b></span>
+        <a href="/es/metodologia/"
+           class="progress-info-link"
+           title="Medición del progreso en los Objetivos de Desarrollo Sostenible"
+           aria-label="Medición del progreso en los Objetivos de Desarrollo Sostenible">i</a>
       </div>
       
     </div>
     <hr class="goal-page-column-header-rule">
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="13.1">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Meta</span> 13.1</span>
@@ -548,7 +564,25 @@ data-event-label="high"
             <span class="target-name">Fortalecer la resiliencia y la capacidad de adaptación a los riesgos relacionados con el clima y los desastres naturales en todos los países</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+              
+              
+              
+              
+              <div class="progress-status">
+                <div class="progress-status-inline">
+                  <div class="progress-status-image">
+                    <img src="/assets/img/progress/en_progreso.webp" alt="Progreso moderado" title="Progreso moderado" />
+                  </div>
+                </div>
+              </div>
+            
+          </div>
           
       </div>
         
@@ -577,17 +611,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Seguimiento</b></span>
+              <span class="visually-hidden"><b>Progreso</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/alcanzado.png" alt="Meta alcanzada o en vías de alcanzarla" />
+                    <img src="/assets/img/progress/retroceso_significativo.webp" alt="Retroceso significativo" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -622,17 +664,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Seguimiento</b></span>
+              <span class="visually-hidden"><b>Progreso</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/alcanzado.png" alt="Meta alcanzada o en vías de alcanzarla" />
+                    <img src="/assets/img/progress/alcanzado.webp" alt="Progreso significativo" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -667,17 +717,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Seguimiento</b></span>
+              <span class="visually-hidden"><b>Progreso</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/alcanzado.png" alt="Meta alcanzada o en vías de alcanzarla" />
+                    <img src="/assets/img/progress/alcanzado.webp" alt="Progreso significativo" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -690,7 +748,7 @@ data-event-label="high"
         <hr class="goal-page-target-rule" />
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="13.2">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Meta</span> 13.2</span>
@@ -700,7 +758,25 @@ data-event-label="high"
             <span class="target-name">Incorporar medidas relativas al cambio climático en las políticas, estrategias y planes nacionales</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+              
+              
+              
+              
+              <div class="progress-status">
+                <div class="progress-status-inline">
+                  <div class="progress-status-image">
+                    <img src="/assets/img/progress/alcanzado.webp" alt="Progreso significativo / Meta alcanzada o en vías de alcanzarla" title="Progreso significativo / Meta alcanzada o en vías de alcanzarla" />
+                  </div>
+                </div>
+              </div>
+            
+          </div>
           
       </div>
         
@@ -729,17 +805,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Seguimiento</b></span>
+              <span class="visually-hidden"><b>Progreso</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/alcanzado.png" alt="Meta alcanzada o en vías de alcanzarla" />
+                    <img src="/assets/img/progress/alcanzado.webp" alt="Progreso significativo" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -774,17 +858,25 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Seguimiento</b></span>
+              <span class="visually-hidden"><b>Progreso</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/alcanzado.png" alt="Meta alcanzada o en vías de alcanzarla" />
+                    <img src="/assets/img/progress/alcanzado.webp" alt="Progreso significativo / Meta alcanzada o en vías de alcanzarla" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -797,7 +889,7 @@ data-event-label="high"
         <hr class="goal-page-target-rule" />
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="13.3">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Meta</span> 13.3</span>
@@ -807,7 +899,25 @@ data-event-label="high"
             <span class="target-name">Mejorar la educación, la sensibilización y la capacidad humana e institucional respecto de la mitigación del cambio climático, la adaptación a él, la reducción de sus efectos y la alerta temprana</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+              
+              
+              
+              
+              <div class="progress-status">
+                <div class="progress-status-inline">
+                  <div class="progress-status-image">
+                    <img src="/assets/img/progress/alcanzado.webp" alt="Progreso significativo / Meta alcanzada o en vías de alcanzarla" title="Progreso significativo / Meta alcanzada o en vías de alcanzarla" />
+                  </div>
+                </div>
+              </div>
+            
+          </div>
           
       </div>
         
@@ -832,34 +942,29 @@ data-event-label="high"
 
 
 
-    <ul class="tags list-unstyled list-inline" aria-label="Etiquetas"><li class="list-inline-item">
-        <span class="visually-hidden">Estado del indicador</span>
-        
-
-
-
-<span class="status notstarted">
-    <span class="status-inner">Datos no disponibles</span>
-</span>
-
-
-        </li></ul>
-
 
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Seguimiento</b></span>
+              <span class="visually-hidden"><b>Progreso</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
                 <div class="progress-status-image">
-                    <img src="/assets/img/progress/notstarted.png" alt="Datos no disponibles" />
+                    <img src="/assets/img/progress/alcanzado.webp" alt="Progreso significativo" />
                 </div>
-            
+                
+                
+            </div>
         </div>
     
 
@@ -872,7 +977,7 @@ data-event-label="high"
         <hr class="goal-page-target-rule" />
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="13.a">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Meta</span> 13.a</span>
@@ -882,7 +987,13 @@ data-event-label="high"
             <span class="target-name">Cumplir el compromiso de los países desarrollados que son partes en la Convención Marco de las Naciones Unidas sobre el Cambio Climático de lograr para el año 2020 el objetivo de movilizar conjuntamente 100.000 millones de dólares anuales procedentes de todas las fuentes a fin de atender las necesidades de los países en desarrollo respecto de la adopción de medidas concretas de mitigación y la transparencia de su aplicación, y poner en pleno funcionamiento el Fondo Verde para el Clima capitalizándolo lo antes posible</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+          </div>
           
       </div>
         
@@ -924,13 +1035,21 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Seguimiento</b></span>
+              <span class="visually-hidden"><b>Progreso</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
+                
+            </div>
         </div>
     
 
@@ -943,7 +1062,7 @@ data-event-label="high"
         <hr class="goal-page-target-rule" />
     
       
-      <div class="row align-items-start goal-target">
+      <div class="row align-items-start goal-target" id="13.b">
           <div class="col-auto goal-page-target-number">
             <h3 class="goal-target">
               <span class="target-number"><span class="visually-hidden">Meta</span> 13.b</span>
@@ -953,7 +1072,13 @@ data-event-label="high"
             <span class="target-name">Promover mecanismos para aumentar la capacidad para la planificación y gestión eficaces en relación con el cambio climático en los países menos adelantados y los pequeños Estados insulares en desarrollo, haciendo particular hincapié en las mujeres, los jóvenes y las comunidades locales y marginadas</span>
           </div>
           
-          <div class="col-lg-2 d-none d-lg-block"></div>
+          
+          
+          
+          
+          <div class="col-lg-2 goal-page-target-progress">
+            
+          </div>
           
       </div>
         
@@ -995,13 +1120,21 @@ data-event-label="high"
             </div>
             
             <div class="col-lg-2 goal-page-indicator-progress">
-              <span class="visually-hidden"><b>Seguimiento</b></span>
+              <span class="visually-hidden"><b>Progreso</b></span>
               
     
     
+        
+        
+        
+        
+        
+        
         <div class="progress-status">
-            
-            
+            <div class="progress-status-inline">
+                
+                
+            </div>
         </div>
     
 
@@ -1017,6 +1150,64 @@ data-event-label="high"
   <a href="#top">Volver arriba</a>
 </div>
 
+<script>
+(function () {
+  // Colapso de indicadores por meta: solo las filas div.goal-target (no el h3 interior)
+  var rows = [].filter.call(document.querySelectorAll('.goal-target'), function (r) {
+    return r.tagName === 'DIV';
+  });
+  rows.forEach(function (r) {
+    var nameCol = r.querySelector('.goal-page-target-name');
+    var tn = r.querySelector('.target-name');
+    var c = document.createElement('span');
+    c.className = 'target-chevron';
+    c.setAttribute('aria-hidden', 'true');
+    if (nameCol) nameCol.insertBefore(c, nameCol.firstChild);
+    r.setAttribute('role', 'button');
+    r.setAttribute('tabindex', '0');
+
+    function toggle(col) {
+      r._col = col;
+      c.textContent = col ? '\u25bc' : '\u25b2';
+      var lbl = tn ? tn.textContent.trim().slice(0, 60) : '';
+      r.setAttribute('aria-expanded', col ? 'false' : 'true');
+      r.setAttribute('title', (col ? (opensdg.language === 'eu' ? 'Zabaldu: ' : opensdg.language === 'en' ? 'Expand: ' : 'Expandir: ') : (opensdg.language === 'eu' ? 'Tolestu: ' : opensdg.language === 'en' ? 'Collapse: ' : 'Colapsar: ')) + lbl);
+      var el = r.nextSibling;
+      while (el) {
+        if (el.nodeType === 1 && el.classList.contains('goal-target') && el.tagName === 'DIV') break;
+        if (el.nodeType === 1 && el.tagName !== 'HR') el.style.display = col ? 'none' : '';
+        el = el.nextSibling;
+      }
+    }
+
+    r.addEventListener('click', function () { toggle(!r._col); r.blur(); });
+    r.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(!r._col); }
+    });
+    r._toggle = toggle;
+    toggle(true); // colapsado al cargar
+  });
+
+  // Si la URL trae un ancla de meta (p.ej. #1.5), solo abrimos ese acordeón.
+  // El scroll hasta el ancla lo hace el navegador de forma nativa (la fila de
+  // la meta no se mueve al expandir, solo aparece contenido debajo), con el
+  // hueco del sticky resuelto vía scroll-margin-top en CSS. El id de la fila
+  // es el número de meta con punto, así que usamos getElementById (no
+  // querySelector('#1.5'), donde el punto se interpretaría como clase).
+  function openTargetFromHash() {
+    var raw = window.location.hash;
+    if (!raw) return;
+    var id = decodeURIComponent(raw.slice(1));
+    if (!id) return;
+    var row = document.getElementById(id);
+    if (!row || !row.classList.contains('goal-target') || typeof row._toggle !== 'function') return;
+    row._toggle(false); // expandir
+  }
+
+  openTargetFromHash();
+  window.addEventListener('hashchange', openTargetFromHash);
+})();
+</script>
 
 <footer role="contentinfo">
     <div class="container">
@@ -1130,16 +1321,16 @@ data-event-label="high"
 
 <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js" integrity="sha384-ficRBwtap/VLzILv81vIvgp30PoJYnlCm96tPpNYHXAf+h9SIThOZxxIzRUzbpAh" crossorigin="anonymous"></script>
+<script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js" integrity="sha384-jIAE3P7Re8BgMkT0XOtfQ6lzZgbDw/02WeRMJvXK3WMHBNynEx5xofqia1OHuGh0" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js" integrity="sha512-WFN04846sdKMIP5LKNphMaWzU7YpMyCU245etK3g/2ARYbPK9Ub18eG+ljU96qKRCWh+quCY7yefSmlkQw1ANQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js" integrity="sha256-Y26AMvaIfrZ1EQU49pf6H4QzVTrOI8m9wQYKkftBt4s=" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/patternomaly@1.3.2/dist/patternomaly.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/patternomaly@1.3.2/dist/patternomaly.js" integrity="sha384-kdgUFNEbslNOEAQ/zFH9wjDORAbvN0KUYOpfJIJYPdjtzLXkZsMJAXU9HPpi5B5c" crossorigin="anonymous"></script>
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/autotrack/2.4.1/autotrack.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.0.0-rc.3/dist/html2canvas.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.2/dist/FileSaver.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autotrack/2.4.1/autotrack.js" integrity="sha384-eEX5kO4tdQpY+eTjDbZNPlMm4QhsK+kosSZtkzp+uZk0L5g0lSzmWXWHzKDoOzA7" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.0.0-rc.3/dist/html2canvas.js" integrity="sha384-3qyhlVVDXXiWhzgKIoL/aw+uaXN5kyAFE0Jv2LGoV+nnQnum4ebt1QAtRbjnz9pL" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.2/dist/FileSaver.min.js" integrity="sha384-KQ8aykg/lc6595wSrMplFVs4kRS66x+EdkX7EQsJ2Pe6FX7l3tMqyD1Am0c2dKBG" crossorigin="anonymous"></script>
 
 
 
@@ -1175,7 +1366,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>translations['search'] = translations['search'] || {};
     translations['search']['search'] = '';</script>
 
-<script src='/assets/js/sdg.js?v=20260911104110'></script>
+<script src='/assets/js/sdg.js?v=20261211140830'></script>
 
 
 <script>
@@ -1195,7 +1386,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     
     
-    <script src="/assets/js/custom.js?v=20260911104110"></script><script>
+    <script src="/assets/js/custom.js?v=20261211140830"></script><script>
     new indicatorInit();
     new accessibilitySwitcher();
 </script>
@@ -1203,3 +1394,4 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </body>
 </html>
+

@@ -2,7 +2,7 @@
 <html lang="es" class="no-js">
     <head>
         <meta charset="utf-8">
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js" integrity="sha384-bPV3mA2eo3edoq56VzcPBmG1N1QVUfjYMxVIJPPzyFJyFZ8GFfN7Npt06Zr23qts" crossorigin="anonymous"></script>
         <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?version=4.8.0&features=Promise%2CString.prototype.includes%2CCustomEvent%2CArray.prototype.includes%2CArray.prototype.find%2CObject.assign%2CObject.values%2CObject.entries%2CArray.from%2CSet%2CArray.prototype.findIndex%2Cfetch"></script>
 <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/javascript-canvas-to-blob/3.15.0/js/canvas-to-blob.min.js"></script>
 
@@ -43,6 +43,8 @@ var opensdg = {
   ignoredDisaggregations: null,
 
   language: 'es',
+
+  language_numbers: 'es',
 
   mapColors: {
     "default": [
@@ -117,7 +119,7 @@ var translations = {
         ================================================== -->
 
         
-    <title>Información disponible sobre los indicadores - Indicadores para los Objetivos de Desarrollo Sostenible</title>
+    <title>¿Qué hay en esta plataforma? - Indicadores para los Objetivos de Desarrollo Sostenible</title>
 
 
 
@@ -138,7 +140,7 @@ var translations = {
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
         <link res="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css" crossorigin="">
-        <link rel="stylesheet" href="/assets/css/style.css?v=20260911104110">
+        <link rel="stylesheet" href="/assets/css/style.css?v=20261211140830">
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.3.4/dist/leaflet.css"
           integrity="sha512-puBpdR0798OZvTTbP4A8Ix/l+A4dHDD0DGqYW6RQ+9jxkRFclaxxQb/SJAWZfWAkuyeQUytO7+7N4QKrDh+drA=="
           crossorigin=""/>
@@ -251,7 +253,7 @@ layout-page
                         style="display:inline-block;"><img class="sociales" alt="Youtube"
                             src="/assets/img/rrss/youtube.png"></a>
                     <a href="https://es.eustat.eus/web/comun/extractorclobRSS.ashx?id=/rss/novedades_c.xml"
-                        target="_blank" title="Rss novedades" style="display:inline-block;"><img
+                        title="Rss novedades" style="display:inline-block;"><img
                             class="sociales" alt="Rss novedades" src="/assets/img/rrss/rss2.png"></a>
                 </div>
             </div>
@@ -285,14 +287,19 @@ document.addEventListener('DOMContentLoaded', function () {
     buildCanvas();
 
     window.addEventListener('resize', function () {
-        cHeight = document.querySelector('.o-content').offsetHeight;
+        var content = document.querySelector('.o-content');
+        if (content) {
+            cHeight = content.offsetHeight;
+        }
     });
 
     window.addEventListener('scroll', function () {
         if (window.scrollY > 500) {
-            document.querySelector('.scrollup').style.display = 'block';
+            var btn = document.querySelector('.scrollup');
+            if (btn) { btn.style.display = 'block'; }
         } else {
-            document.querySelector('.scrollup').style.display = 'none';
+            var btn = document.querySelector('.scrollup');
+            if (btn) { btn.style.display = 'none'; }
         }
     });
 });
@@ -310,7 +317,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <ul class="navbar-nav" id="menu"><li class="nav-item ">
     <a class="nav-link" href="/es/">Inicio</a>
 </li><li class="nav-item ">
-    <a class="nav-link" href="/es/jarraipen-txostena">Informe de seguimiento</a>
+    <a class="nav-link" href="/es/helburu-jarraipen-txostena">Estadísticas de progreso</a>
 </li><li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" id="dropdown-menu-desagregaciones" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                     Datos desagregados
                 </a>
@@ -327,7 +334,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <ul class="dropdown-menu" aria-labelledby="dropdown-menu-masinfo"><li class=" ">
     <a class="dropdown-item" href="/es/agenda2030/">Agenda 2030</a>
 </li><li class=" ">
-    <a class="dropdown-item" href="/es/aurkezpena/">Información disponible sobre los indicadores</a>
+    <a class="dropdown-item" href="/es/aurkezpena/">¿Qué hay en esta plataforma?</a>
 </li><li class=" ">
     <a class="dropdown-item" href="/es/plataforma/">Acerca de la plataforma web</a>
 </li></ul>
@@ -403,18 +410,30 @@ data-event-label="high"
 
 <div id="main-content" class="container main-content-pages" role="main">
     <div>
-        <h1>Información disponible sobre los indicadores</h1>
+        <h1>¿Qué hay en esta plataforma?</h1>
         
 
 
-    <h3 id="presentación-de-los-indicadores">Presentación de los indicadores</h3>
+    <h3 id="metas-e-indicadores-de-los-ods">Metas e indicadores de los ODS</h3>
 
-<p>En la página de inicio de esta plataforma, seleccionando cada uno de los 17 Objetivos, se puede acceder a las metas establecidas para el objetivo, y los indicadores correspondientes. La gran mayoría de los indicadores incluidos en esta plataforma son los establecidos por la ONU a nivel global; también se incluyen algunos indicadores europeos, así como algunos indicadores propios del Gobierno Vasco.</p>
+<p>En la página de inicio de esta plataforma, seleccionando cada uno de los 17 Objetivos, se puede acceder a las metas y a los indicadores establecidos por la Agenda 2030 a nivel global para ese Objetivo.
+Además, se presentan algunos indicadores establecidos a nivel europeo y algunos propios del Gobierno Vasco.</p>
+
+<p>Algunos indicadores no son aplicables a la Comunidad Autónoma de Euskadi por diversas razones:</p>
+
+<ul>
+  <li>No corresponde, por su nivel de desarrollo: por ejemplo, el indicador 10.6.1 Proporción de miembros y derechos de voto de los países en desarrollo en organizaciones internacionales, no es adecuado para Euskadi, ya que no es un país en desarrollo.</li>
+  <li>Se refiere a una norma o estructura institucional que no corresponde a Euskadi: por ejemplo, el indicador 12.4.1 Número de partes en los acuerdos ambientales multilaterales internacionales sobre desechos peligrosos y otros productos químicos que cumplen sus compromisos y obligaciones de transmitir información como se exige en cada uno de esos acuerdos, corresponde a un acuerdo internacional firmado por los estados, por lo que no es aplicable a Euskadi.</li>
+  <li>Son indicadores de medición global: por ejemplo, el indicador 17.10.1 Promedio arancelario mundial ponderado.</li>
+</ul>
+
+<p>En esos casos, se muestra la etiqueta “No aplicable” en la página correspondiente a esa meta o indicador.</p>
+
+<p>El objetivo de esta plataforma es ofrecer datos de la C.A. de Euskadi para todos los demás indicadores. Sin embargo, si aún no se ha encontrado una fuente de información fiable para un indicador, se muestra la etiqueta “Datos no disponibles” en la página correspondiente.</p>
 
 <p>Los datos disponibles para la C.A. de Euskadi no siempre corresponden exactamente a los criterios de medición establecidos para los indicadores globales y europeos. En esos casos, el indicador que se presenta para la C.A. de Euskadi es el más próximo disponible.</p>
 
-<p>Los datos relevantes para cada indicador se presentan en un gráfico y una tabla. Esta presentación se complementa para algunos indicadores con un mapa interactivo que muestra los datos de las comarcas o municipios vascos. 
-Tanto los datos nuevos como las actualizaciones de los datos que ya están publicados se agregan tan pronto como se hayan obtenido y verificado.</p>
+<p>Los datos relevantes para cada indicador se presentan en un gráfico y una tabla. Esta presentación se complementa para algunos indicadores con un mapa interactivo que muestra los datos de las comarcas o municipios vascos. Tanto los datos nuevos como las actualizaciones de los datos que ya están publicados se agregan tan pronto como se hayan obtenido y verificado.</p>
 
 <p>Algunos indicadores no pueden representarse a partir de datos. Cuando sucede esto, se muestran textos explicativos con enlaces a información temáticamente relevante sobre los indicadores.</p>
 
@@ -428,13 +447,15 @@ Tanto los datos nuevos como las actualizaciones de los datos que ya están publi
     <p>Fuentes de datos: se muestran los enlaces a la organización u organizaciones que proporcionaron los datos para el indicador y, cuando es posible, enlaces directos a las fuentes de datos específicas</p>
   </li>
   <li>
-    <p>Más información: contiene la descripción y la justificación del indicador mundial o europeo, una evaluación de si el indicador disponible en la C.A. de Euskadi cumple o no los requisitos del indicador de Naciones Unidas (o Unión Europea en su caso), y los resultados a nivel internacional. También incluye información sobre el cálculo del indicador mundial.</p>
+    <p>Indicador internacional: contiene la descripción y la justificación del indicador mundial o europeo, una evaluación de si el indicador disponible en la C.A. de Euskadi cumple o no los requisitos del indicador de Naciones Unidas (o Unión Europea en su caso), y los resultados a nivel internacional. También incluye información sobre el cálculo del indicador mundial.</p>
   </li>
 </ul>
 
 <h3 id="evaluación-del-progreso-en-los-ods">Evaluación del progreso en los ODS</h3>
 
-<p>La plataforma incorpora un informe de seguimiento que proporciona una descripción general del progreso en la consecución de los Objetivos de Desarrollo Sostenible (ODS) en la Comunidad Autónoma de Euskadi. Para saber más sobre el procedimiento para evaluar el progreso, ver <a href="/es/metodologia/">Medición del progreso en los Objetivos de Desarrollo Sostenible</a>.</p>
+<p>El progreso de los indicadores y las metas de la Agenda 2030 se evalúa de forma continua; el resultado de este seguimiento está accesible en la página correspondiente a cada uno de los 17 Objetivos, y en el apartado “Estadísticas de Progreso” se resumen los resultados de esa evaluación continua, para describir el avance realizado en la consecución de los Objetivos de Desarrollo Sostenible en la Comunidad Autónoma del País Vasco.</p>
+
+<p>Para saber más sobre el procedimiento para evaluar el progreso, ver <a href="/es/metodologia/">Medición del progreso en los Objetivos de Desarrollo Sostenible</a>.</p>
 
 
 
@@ -552,16 +573,16 @@ Tanto los datos nuevos como las actualizaciones de los datos que ya están publi
 
 <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js" integrity="sha384-ficRBwtap/VLzILv81vIvgp30PoJYnlCm96tPpNYHXAf+h9SIThOZxxIzRUzbpAh" crossorigin="anonymous"></script>
+<script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js" integrity="sha384-jIAE3P7Re8BgMkT0XOtfQ6lzZgbDw/02WeRMJvXK3WMHBNynEx5xofqia1OHuGh0" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js" integrity="sha512-WFN04846sdKMIP5LKNphMaWzU7YpMyCU245etK3g/2ARYbPK9Ub18eG+ljU96qKRCWh+quCY7yefSmlkQw1ANQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js" integrity="sha256-Y26AMvaIfrZ1EQU49pf6H4QzVTrOI8m9wQYKkftBt4s=" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/patternomaly@1.3.2/dist/patternomaly.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/patternomaly@1.3.2/dist/patternomaly.js" integrity="sha384-kdgUFNEbslNOEAQ/zFH9wjDORAbvN0KUYOpfJIJYPdjtzLXkZsMJAXU9HPpi5B5c" crossorigin="anonymous"></script>
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/autotrack/2.4.1/autotrack.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.0.0-rc.3/dist/html2canvas.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.2/dist/FileSaver.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/autotrack/2.4.1/autotrack.js" integrity="sha384-eEX5kO4tdQpY+eTjDbZNPlMm4QhsK+kosSZtkzp+uZk0L5g0lSzmWXWHzKDoOzA7" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.0.0-rc.3/dist/html2canvas.js" integrity="sha384-3qyhlVVDXXiWhzgKIoL/aw+uaXN5kyAFE0Jv2LGoV+nnQnum4ebt1QAtRbjnz9pL" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.2/dist/FileSaver.min.js" integrity="sha384-KQ8aykg/lc6595wSrMplFVs4kRS66x+EdkX7EQsJ2Pe6FX7l3tMqyD1Am0c2dKBG" crossorigin="anonymous"></script>
 
 
 
@@ -597,7 +618,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>translations['search'] = translations['search'] || {};
     translations['search']['search'] = '';</script>
 
-<script src='/assets/js/sdg.js?v=20260911104110'></script>
+<script src='/assets/js/sdg.js?v=20261211140830'></script>
 
 
 <script>
@@ -617,7 +638,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     
     
-    <script src="/assets/js/custom.js?v=20260911104110"></script><script>
+    <script src="/assets/js/custom.js?v=20261211140830"></script><script>
     new indicatorInit();
     new accessibilitySwitcher();
 </script>
@@ -625,3 +646,4 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </body>
 </html>
+
